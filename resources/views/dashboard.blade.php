@@ -28,7 +28,9 @@
                                 </div>
                                 <select id="networkSelect" name="network" onchange="handleNetworkChange()"
                                     class="w-full bg-slate-50 border-slate-100 text-slate-700 rounded-2xl py-3 pl-11 pr-10 text-xs font-bold focus:ring-4 focus:ring-indigo-500/10 focus:border-indigo-500 transition-all appearance-none cursor-pointer">
-                                    @foreach($networks as $net) <option value="{{ $net->code }}">{{ $net->name }}</option> @endforeach
+                                    @foreach($networks as $net)
+                                        <option value="{{ $net->code }}">{{ $net->name }}</option>
+                                    @endforeach
                                 </select>
                                 <div class="absolute inset-y-0 right-4 flex items-center pointer-events-none text-slate-300">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>

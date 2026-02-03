@@ -16,6 +16,13 @@ class DashboardController extends Controller
               ->where('status', 'active');
         })->get();
 
-        return view('dashboard', compact('networks','pages'));
+        // 🚫 Si no hay integraciones conectadas → redirigir
+        if ($pages->isEmpty()) {
+            return redirect()
+                ->route('integrations.index')
+                ->with('info', 'Conecta una red social para comenzar a publicar');
+        }
+
+        return view('dashboard', compact('networks', 'pages'));
     }
 }
